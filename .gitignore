@@ -1,0 +1,21 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# deps + tool output
+node_modules/
+.playwright-mcp/
+dist/
+.DS_Store
+Thumbs.db
+
+# reference material (third-party, never publish)
+reference/
+
+# QA + showcase frames
+qa/
+showcase/frames/
+
+# font files: remove this line only if every font licence allows redistribution
+fonts/
