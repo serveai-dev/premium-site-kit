@@ -5,7 +5,9 @@ description: P3 of the premium site kit. Makes studio-grade product images with 
 
 # Nano Banana studio (P3)
 
-Run by the `image-director` agent. Every batch goes to the `architect` for review.
+**Main session orchestrates** (subagents can't call each other):
+1. `image-director` → shot list only → `architect` review.
+2. `image-director` → generate + product check → `architect` review. Loop until `PASS`.
 
 Script: `node .claude/skills/nano-banana-studio/scripts/nb.mjs <command>` (run from the project root; it reads `.env` itself and **never prints the key**). Output goes to `assets/images/`; every call is logged in `assets/images/prompts.md`.
 

@@ -14,7 +14,7 @@ Goal: every check green. Show the user one short table at the end. Fix what you 
 Run each, record version or MISSING:
 
 ```bash
-node -v          # need v20+ (Playwright MCP requires 20)
+node -v          # need v20+ (Playwright MCP requires 20; 22 LTS recommended)
 git --version
 ffmpeg -version  # first line only
 ```
@@ -48,6 +48,10 @@ claude mcp list
 
 - `playwright … ✓ Connected` → done.
 - Not listed / not approved → tell the user: "Restart Claude Code in this folder and approve the `playwright` MCP server when asked." (Reset choices: `claude mcp reset-project-choices`.)
+- Windows and it says failed / "Connection closed" → add a local override, then restart:
+  `claude mcp add -s local playwright -- cmd /c npx -y @playwright/mcp@latest --output-dir .`
+
+**Smoke test** (after it's connected): ask the `qa-tester` agent to open `about:blank` and save a screenshot as `qa/smoke.png`. Then check `qa/smoke.png` exists. If it landed elsewhere, note the real path and tell the user. If the agent has no browser tools, report it.
 
 ## 4. Plugins: ScrollCraft + frontend-design
 

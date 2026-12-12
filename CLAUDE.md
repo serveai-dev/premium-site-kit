@@ -7,7 +7,7 @@ Prompts live in `START-HERE.md` (P0–P5). Keep every reply short and scannable.
 
 1. **Never copy the reference.** No code, no text, no images, no videos, no font files. Rebuild layout, rhythm, motion and type *system* only. Write fresh copy for the user's product.
 2. **No paid fonts.** If the reference uses a paid font, pick a free look-alike and tell the user where to download it. Never download or commit font files for them; they go in `fonts/` (gitignored).
-3. **No secrets on screen.** Never read, print, `cat` or echo `.env`. Check a key only with `node .claude/skills/nano-banana-studio/scripts/nb.mjs check-key`.
+3. **No secrets on screen.** Never read, print, `cat` or echo `.env`. Check a key only with `node .claude/skills/nano-banana-studio/scripts/nb.mjs check-key`. (`.claude/settings.json` also blocks reading `.env`.)
 4. **One section at a time.** Build → `qa-tester` → `architect` review → fix → next section. Never start the next section before the architect says `PASS`.
 5. **Architect reviews every agent output** (REFERENCE.md, BRIEF.md, images, each section, final QA). Its verdict is the gate.
 6. **Unknown product facts = demo values**, flagged in the page with a small note "Demo value — update in REFERENCE.md" and listed under `## Demo values` in REFERENCE.md. Never invent claims (certifications, awards, reviews).
@@ -23,7 +23,7 @@ Prompts live in `START-HERE.md` (P0–P5). Keep every reply short and scannable.
 | `REFERENCE.md` | P1 teardown + product facts + demo values |
 | `BRIEF.md` | P2 brief: palette, fonts, section map, copy |
 | `assets/images/` | P3 generated images (+ `prompts.md` log) |
-| `site/` | the website (ScrollCraft workspace, see `.scrollcraft.json`) |
+| `site/builds/<name>/` | the website; `<name>` = `Build dir:` line in BRIEF.md (ScrollCraft workspace = `site/`) |
 | `qa/` | QA screenshots (gitignored) |
 | `showcase/` | final scroll video |
 

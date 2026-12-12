@@ -7,6 +7,10 @@ description: P4 and P5 of the premium site kit. Builds the landing page one sect
 
 Inputs: `REFERENCE.md`, `BRIEF.md`, `assets/images/`. Rules: `CLAUDE.md` (never copy the reference, one section at a time, architect gate).
 
+**Who runs what:** the main session orchestrates. Subagents can't call each other, so the main session sends each builder's result to `qa-tester`, then QA + result to `architect`, then the FIX list back to the builder.
+
+**Build dir:** `site/builds/<name>/`, where `<name>` is the product slug written in BRIEF.md (`Build dir:` line). Everything served lives inside it.
+
 ## 0. Plan (once)
 
 1. Ask the `architect` agent for the **build plan**: stack decision, design tokens, file layout, and the section list from BRIEF.md with an owner per section:
@@ -14,7 +18,13 @@ Inputs: `REFERENCE.md`, `BRIEF.md`, `assets/images/`. Rules: `CLAUDE.md` (never 
    - `section-builder` → text blocks, tables, forms, footer, nav
 2. Stack default: plain HTML/CSS/JS, no build step. GSAP + ScrollTrigger (+ SplitText) and Lenis, pinned versions (jsDelivr or vendored). Fonts from `fonts/` via `@font-face`. Expose Lenis as `window.lenis`. `prefers-reduced-motion` = no pin/scrub, simple fades.
 3. Use ScrollCraft (`/nateherk-design:scroll-craft`) for its method (brief → grammar → score → build → verify) and its engine. Its workspace is `site/` (see `.scrollcraft.json`), so the page lives in `site/builds/<name>/`. Give it our PNGs from `assets/images/` as the user's own assets; do **not** use its kie.ai generator. Use Anthropic's `frontend-design` skill for type, palette and layout judgment. If either plugin is missing, run `site-setup` first.
-4. Builder 1 creates the **shell first**: `index.html`, `tokens.css` (colours, type scale, spacing, easing), `main.js` (Lenis + ScrollTrigger setup), nav, empty `<section id="...">` per planned section. Architect reviews the shell before section 1.
+4. Builder 1 creates the **shell first** in the build dir: `index.html`, `tokens.css` (colours, type scale, spacing, easing), `main.js` (Lenis + ScrollTrigger setup), nav, empty `<section id="...">` per planned section. Architect reviews the shell before section 1.
+5. **Assets into the build dir** (the site is served from it, so root `assets/` and `fonts/` would 404). Relative paths only. Redo after any new image:
+   ```bash
+   B=site/builds/<name>; mkdir -p $B/img $B/fonts && cp -r fonts/. $B/fonts/
+   for f in assets/images/*.png; do ffmpeg -v error -y -i "$f" -vf "scale='min(2400,iw)':-2" -c:v libwebp -quality 82 "$B/img/$(basename "${f%.png}").webp"; done
+   ```
+   WebP keeps transparency. Aim ≤ 600 KB per image; use `srcset` with a 1200px copy for big images.
 
 ## 1. Section loop (repeat for every section, in page order)
 
@@ -32,7 +42,7 @@ Tell the user one line per section: `✓ 03 Ethos — PASS (2 rounds)`.
 
 Section rules:
 - Fresh copy written for the product. Demo values get the note `Demo value — update in REFERENCE.md` (small mono text).
-- Images from `assets/images/` only (+ the user's own photos). `loading="lazy"` below the fold, explicit width/height, `alt` text.
+- Images from the build dir's `img/` (made from `assets/images/` + the user's own photos). `loading="lazy"` below the fold, explicit width/height, `alt` text.
 - Animate `transform`/`opacity` only. Refresh ScrollTrigger after images load. No layout shift.
 - Mobile is not a shrunk desktop: pinned/horizontal sections get a simpler mobile version when needed.
 

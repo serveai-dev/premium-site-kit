@@ -2,7 +2,7 @@
 // Scroll showcase video: serve the site, scroll it frame by frame with Playwright, stitch with ffmpeg.
 import { createServer } from 'node:http';
 import { readFile, mkdir, rm } from 'node:fs/promises';
-import { join, extname, normalize, resolve, dirname } from 'node:path';
+import { join, extname, normalize, resolve, dirname, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const USAGE = `usage: node showcase.mjs --dir site/builds/<name> [--out showcase/showcase.mp4]
@@ -21,7 +21,7 @@ const fps = Number(args.fps ?? 30);
 const total = Math.round(Number(args.seconds ?? 20) * fps);
 const hold = Math.round(Number(args.hold ?? 1) * fps);
 const out = args.out ?? `showcase/showcase${args.mobile ? '-mobile' : ''}.mp4`;
-const framesDir = join(dirname(out), 'frames');
+const framesDir = join('showcase', 'frames', args.mobile ? 'mobile' : 'desktop');
 
 const TYPES = {
   '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
@@ -37,7 +37,7 @@ if (!url) {
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (p.endsWith('/')) p += 'index.html';
     const file = join(root, normalize(p));
-    if (!file.startsWith(root)) { res.writeHead(403); return res.end(); }
+    if (file !== root && !file.startsWith(root + sep)) { res.writeHead(403); return res.end(); }
     try {
       const body = await readFile(file);
       res.writeHead(200, { 'Content-Type': TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream' });
@@ -57,6 +57,11 @@ const context = await browser.newContext(args.mobile
   : { viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
 const page = await context.newPage();
 await page.goto(url, { waitUntil: 'networkidle' });
+await page.evaluate(async () => {
+  document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+  await Promise.all([...document.images].map((img) => img.complete || new Promise((r) => { img.onload = img.onerror = r; })));
+  await document.fonts.ready;
+});
 await page.waitForTimeout(1500);
 
 await rm(framesDir, { recursive: true, force: true });
@@ -69,7 +74,7 @@ for (let i = 0; i < total; i++) {
   const y = max * (0.5 - Math.cos(Math.PI * t) / 2);
   await page.evaluate((y) => {
     if (window.lenis) window.lenis.scrollTo(y, { immediate: true, force: true });
-    else window.scrollTo(0, y);
+    else window.scrollTo({ top: y, behavior: 'instant' });
     return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   }, y);
   await page.screenshot({ path: join(framesDir, `${String(i).padStart(5, '0')}.png`) });

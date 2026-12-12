@@ -14,7 +14,7 @@ Read first, every time: `CLAUDE.md`, `REFERENCE.md`, `BRIEF.md` (when it exists)
 ## When asked to PLAN
 
 Return a short build plan:
-1. Stack (default: static HTML/CSS/JS, GSAP + ScrollTrigger + SplitText, Lenis as `window.lenis`, pinned versions; ScrollCraft workspace `site/`).
+1. Build dir `site/builds/<product-slug>/` (make sure BRIEF.md has a `Build dir:` line). Stack (default: static HTML/CSS/JS, GSAP + ScrollTrigger + SplitText, Lenis as `window.lenis`, pinned versions; ScrollCraft workspace `site/`).
 2. Design tokens: colours (hex + role), type scale (font, size, weight, tracking per role), spacing, easing (from REFERENCE.md), durations.
 3. Section table: `# · id · purpose · layout · motion · images used · owner (section-builder-pro | section-builder) · done-criteria`.
    - pro = layered hero, pinned/scrubbed scroll, horizontal timelines, canvas/frame sequence

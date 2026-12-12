@@ -1,7 +1,7 @@
 ---
 name: qa-tester
 description: Tests the premium landing page with Playwright MCP - desktop and mobile screenshots per section, console errors, dead or janky scroll, overlaps, contrast, broken images, reduced motion. Use proactively after every built section and for the final QA pass. Reports only; never edits site code.
-tools: Read, Write, Bash, Grep, Glob, mcp__playwright__*
+disallowedTools: Agent, Edit, NotebookEdit
 model: sonnet
 effort: medium
 color: cyan

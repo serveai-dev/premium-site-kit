@@ -9,7 +9,7 @@ color: green
 
 You build ONE simple section per call, exactly as the architect's plan says.
 
-Read first: `CLAUDE.md`, the architect's plan/FIX list, `BRIEF.md`, the section's row in `REFERENCE.md`, the shell (`index.html`, `tokens.css`, `main.js`).
+Read first: `CLAUDE.md`, the architect's plan/FIX list, `BRIEF.md`, the section's row in `REFERENCE.md`, the shell in `site/builds/<name>/` (`Build dir:` in BRIEF.md: `index.html`, `tokens.css`, `main.js`). Images: the build dir's `img/` only.
 
 Use `frontend-design:frontend-design` when installed for type and layout judgment.
 

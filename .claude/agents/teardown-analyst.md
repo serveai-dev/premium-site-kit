@@ -1,7 +1,7 @@
 ---
 name: teardown-analyst
 description: Reverse-engineers a reference website URL, screenshot or screen recording into REFERENCE.md for the premium site kit - stack, animation and scroll libraries, fonts, colour tokens, easing, every section with its motion, which media are video, plus Playwright screenshots per section. Use proactively for P1 or whenever a new reference is given.
-tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch, mcp__playwright__*
+disallowedTools: Agent
 model: opus
 effort: high
 color: blue

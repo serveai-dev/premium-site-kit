@@ -5,7 +5,7 @@ description: P1 of the premium site kit. Tears down a reference website URL, scr
 
 # Site teardown (P1)
 
-Delegate the work to the `teardown-analyst` agent, then send `REFERENCE.md` to the `architect` agent for review. Fix until `PASS`.
+**Main session orchestrates:** delegate the work to the `teardown-analyst` agent, then the main session sends `REFERENCE.md` to the `architect` agent for review, and any FIX list back to the analyst. Loop until `PASS`.
 
 **Rebuild, never copy:** record *how* it is built and *how it feels*. Don't paste the reference's copy (max a few words to name a section), don't save its images/fonts into the project, don't commit anything from `reference/` (gitignored).
 
@@ -31,7 +31,7 @@ Delegate the work to the `teardown-analyst` agent, then send `REFERENCE.md` to t
 
 ### B. Image (screenshot / design)
 
-Read it. Extract palette: `ffmpeg -y -i <img> -vf "palettegen=max_colors=8" reference/palette.png` then read `reference/palette.png` and write hexes (verify by eye). Guess the font category + 2 free look-alikes. Map sections top→bottom. Motion = "unknown, propose".
+Read it. Extract palette: `mkdir -p reference && ffmpeg -y -i <img> -vf "palettegen=max_colors=8" reference/palette.png` then read `reference/palette.png` and write hexes (verify by eye). Guess the font category + 2 free look-alikes. Map sections top→bottom. Motion = "unknown, propose".
 
 ### C. Video (screen recording)
 
