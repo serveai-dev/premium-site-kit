@@ -14,7 +14,7 @@ It copies the **structure and feel** of the reference, never its code, text, ima
 Open Claude Code in an empty folder and paste:
 
 ```
-Install this site kit from GitHub: https://github.com/mohamed09876/premium-site-kit
+Install this site kit from GitHub: https://github.com/serveai-dev/premium-site-kit
 ```
 
 Then open [START-HERE.md](START-HERE.md) and paste the prompts P0 → P5 in order.
@@ -47,7 +47,7 @@ Uses (installed by P0, not copied): [ScrollCraft](https://github.com/nateherkai/
 When the user pastes the install line:
 
 1. Ask for a project folder name (default: `my-premium-site`). Clone into it:
-   `git clone https://github.com/mohamed09876/premium-site-kit <folder>`
+   `git clone https://github.com/serveai-dev/premium-site-kit <folder>`
 2. Copy `.env.example` to `.env` inside it. Do **not** read or print `.env`.
 3. Tell the user, short:
    - "Open `<folder>\.env` and paste your key after `GEMINI_API_KEY=` (off camera)."
