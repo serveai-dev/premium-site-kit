@@ -32,7 +32,7 @@ After a winget install the user must open a new terminal / restart Claude Code s
 ## 2. Project folders + Playwright
 
 ```bash
-mkdir -p input/photos input/reference assets/images site qa showcase fonts
+mkdir -p input/photos input/reference assets/images site shots showcase fonts
 [ -f package.json ] || npm init -y > /dev/null
 npm i -D playwright
 npx playwright install chromium
@@ -49,9 +49,9 @@ claude mcp list
 - `playwright … ✓ Connected` → done.
 - Not listed / not approved → tell the user: "Restart Claude Code in this folder and approve the `playwright` MCP server when asked." (Reset choices: `claude mcp reset-project-choices`.)
 - Windows and it says failed / "Connection closed" → add a local override, then restart:
-  `claude mcp add -s local playwright -- cmd /c npx -y @playwright/mcp@latest --output-dir .`
+  `claude mcp add -s local playwright -- cmd /c npx -y @playwright/mcp@latest --output-dir shots`
 
-**Smoke test** (after it's connected): ask the `qa-tester` agent to open `about:blank` and save a screenshot as `qa/smoke.png`. Then check `qa/smoke.png` exists. If it landed elsewhere, note the real path and tell the user. If the agent has no browser tools, report it.
+**Smoke test** (after it's connected): ask the `qa-tester` agent to open `about:blank` and save a screenshot with filename `qa/smoke.png`. Then check `shots/qa/smoke.png` exists. If it landed elsewhere, note the real path and tell the user. If the agent has no browser tools, report it.
 
 ## 4. Plugins: ScrollCraft + frontend-design
 

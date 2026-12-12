@@ -13,7 +13,7 @@ description: P1 of the premium site kit. Tears down a reference website URL, scr
 
 ### A. URL
 
-1. **Screenshots** (Playwright MCP): `browser_resize` 1440×900 → `browser_navigate` → dismiss cookie banner (decline non-essential) → scroll slowly to the end (lazy content), back to top. Take one screenshot per section + one full-page into `reference/shots/desktop/NN-section.png`. Repeat at 390×844 into `reference/shots/mobile/`. Reveal-on-scroll content needs a scroll *to* it before the shot.
+1. **Screenshots** (Playwright MCP): `browser_resize` 1440×900 → `browser_navigate` → dismiss cookie banner (decline non-essential) → scroll slowly to the end (lazy content), back to top. Take one screenshot per section + one full-page, passing filenames like `reference/desktop/NN-section.png` (Playwright MCP saves them under `shots/`, so they land in `shots/reference/desktop/`). Repeat at 390×844 as `reference/mobile/NN-section.png`. Reveal-on-scroll content needs a scroll *to* it before the shot.
 2. **Raw files** for grepping:
    ```bash
    mkdir -p reference/raw && curl -sL "<URL>" -o reference/raw/page.html
@@ -66,7 +66,7 @@ main easing (cubic-bezier) · durations · reveal style · pin/scrub sections ·
 every video/animation → what still image or layered PNG will stand in
 
 ## Screenshots
-reference/shots/desktop/…, reference/shots/mobile/…
+shots/reference/desktop/…, shots/reference/mobile/…
 
 ## Product facts
 (filled in P2)

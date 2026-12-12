@@ -23,7 +23,7 @@ Return a short build plan:
 
 ## When asked to REVIEW
 
-Look at the actual files and screenshots (Read them, including images in `qa/`). Check:
+Look at the actual files and screenshots (Read them, including images in `shots/`). Check:
 - **Never copy:** no text, code, images, videos or font files from the reference. Structure and feel only. Compare with `reference/` if needed.
 - **Brief match:** product facts, tone, palette, fonts as in BRIEF.md; demo values flagged on the page and listed in REFERENCE.md; no invented claims.
 - **Feel match:** rhythm, spacing, type contrast, motion and easing close to REFERENCE.md.

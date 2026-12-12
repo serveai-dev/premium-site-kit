@@ -19,12 +19,12 @@ Prompts live in `START-HERE.md` (P0–P5). Keep every reply short and scannable.
 |---|---|
 | `input/photos/` | user's product photos |
 | `input/reference/` | reference screenshots or video the user drops in |
-| `reference/` | teardown screenshots + raw files (gitignored) |
+| `reference/` | teardown raw files, frames, palette (gitignored) |
 | `REFERENCE.md` | P1 teardown + product facts + demo values |
 | `BRIEF.md` | P2 brief: palette, fonts, section map, copy |
 | `assets/images/` | P3 generated images (+ `prompts.md` log) |
 | `site/builds/<name>/` | the website; `<name>` = `Build dir:` line in BRIEF.md (ScrollCraft workspace = `site/`) |
-| `qa/` | QA screenshots (gitignored) |
+| `shots/` | all Playwright screenshots: `shots/reference/` (teardown), `shots/qa/` (QA) — gitignored |
 | `showcase/` | final scroll video |
 
 ## Agents (in `.claude/agents/`)

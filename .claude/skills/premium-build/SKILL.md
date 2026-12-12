@@ -22,7 +22,10 @@ Inputs: `REFERENCE.md`, `BRIEF.md`, `assets/images/`. Rules: `CLAUDE.md` (never 
 5. **Assets into the build dir** (the site is served from it, so root `assets/` and `fonts/` would 404). Relative paths only. Redo after any new image:
    ```bash
    B=site/builds/<name>; mkdir -p $B/img $B/fonts && cp -r fonts/. $B/fonts/
-   for f in assets/images/*.png; do ffmpeg -v error -y -i "$f" -vf "scale='min(2400,iw)':-2" -c:v libwebp -quality 82 "$B/img/$(basename "${f%.png}").webp"; done
+   find assets/images -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.webp' \) | while read -r f; do
+     r="${f#assets/images/}"; o="$B/img/${r%.*}.webp"; mkdir -p "$(dirname "$o")"
+     ffmpeg -v error -y -i "$f" -vf "scale='min(2400,iw)':-2" -c:v libwebp -quality 82 "$o"
+   done
    ```
    WebP keeps transparency. Aim ≤ 600 KB per image; use `srcset` with a 1200px copy for big images.
 

@@ -12,7 +12,7 @@ You tear down a reference site so it can be **rebuilt, not copied**.
 Follow the `site-teardown` skill (`.claude/skills/site-teardown/SKILL.md`) step by step. It has the commands, the library grep list and the REFERENCE.md template.
 
 Rules:
-- Save screenshots, raw HTML/JS/CSS and frames only under `reference/` (gitignored). Never copy reference assets into `assets/`, `site/` or `fonts/`.
+- Screenshots go under `shots/` (Playwright MCP output dir); raw HTML/JS/CSS and frames under `reference/`. Both gitignored. Never copy reference assets into `assets/`, `site/` or `fonts/`.
 - In REFERENCE.md describe; don't paste. Name a section in a few words, never reproduce its copy.
 - Evidence over guessing: for each library or font, write where you found it (file + matched string). If unsure, say "likely" and why.
 - Flag paid fonts and give 2 free look-alikes with where to download them. Never download fonts.

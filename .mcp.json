@@ -2,7 +2,7 @@
   "mcpServers": {
     "playwright": {
       "command": "npx",
-      "args": ["@playwright/mcp@latest", "--output-dir", "."]
+      "args": ["@playwright/mcp@latest", "--output-dir", "shots"]
     }
   }
 }

@@ -84,6 +84,7 @@ for (let i = 0; i < total; i++) {
 await browser.close();
 server?.close();
 
+await mkdir(dirname(out), { recursive: true });
 const ff = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', join(framesDir, '%05d.png'),
   '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', out], { stdio: 'inherit' });
 if (ff.error || ff.status !== 0) fail('ffmpeg failed. Is ffmpeg installed and on PATH?');
