@@ -53,3 +53,7 @@ When the user pastes the install line:
    - "Open `<folder>\.env` and paste your key after `GEMINI_API_KEY=` (off camera)."
    - "Start a **new** Claude Code session inside `<folder>`" (skills and agents load from that folder).
    - "Then paste prompt P0 from START-HERE.md."
+
+---
+
+MIT licensed — see [LICENSE](LICENSE). ScrollCraft, frontend-design and Playwright MCP keep their own licences.
